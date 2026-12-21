@@ -43,7 +43,8 @@ const featured = projects.filter((p) => p.data.featured);
 
   <div class="label">contact</div>
   <dl class="kv">
-    <dt>email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+    <dt>email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a><br /><a href={`mailto:${SITE.emailEpfl}`}>{SITE.emailEpfl}</a></dd>
+    <dt>based in</dt><dd>{SITE.location}</dd>
     <dt>github</dt><dd><a href={SITE.github}>LjubaCeranic</a></dd>
     <dt>linkedin</dt><dd><a href={SITE.linkedin}>ljubomirceranic</a></dd>
   </dl>

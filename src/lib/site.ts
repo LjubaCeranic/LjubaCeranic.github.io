@@ -3,7 +3,9 @@ export const SITE = {
   role: 'MSc Quantum Science & Engineering, EPFL',
   tagline:
     'Quantitative research and modelling: pricing, statistics and machine learning, tested honestly and written up with code.',
-  email: 'ljubomir.ceranic@epfl.ch',
+  email: 'ljubaceranic@gmail.com',
+  emailEpfl: 'ljubomir.ceranic@epfl.ch',
+  location: 'Lausanne, Switzerland | Belgrade, Serbia',
   github: 'https://github.com/LjubaCeranic',
   linkedin: 'https://www.linkedin.com/in/ljubomirceranic',
 };
