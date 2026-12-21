@@ -75,6 +75,15 @@ curvature varies by more than two orders of magnitude. Adam's minima are up to ~
 SGD's, and Adam is still slightly *better* at small batch sizes. On this task raw sharpness is a
 weak predictor of generalization within an optimizer and an unreliable one across optimizers.
 
+<Figure src="/figures/sharpness-interpolation.png"
+  alt="Training loss along the straight line between an SGD minimum and an Adam minimum, log scale. The loss rises gently beyond the SGD end but explodes beyond the Adam end."
+  caption="Loss along w(α) = (1 − α)·w_SGD + α·w_Adam, from a batch-32 SGD minimum (α = 0) to a batch-1024 Adam minimum (α = 1). Figure from the project repository." />
+
+**Interpolation confirms the gap.** Along the straight line between the two minima, both ends are
+low-loss and separated by a modest barrier. Stepping past the SGD minimum raises the loss gently;
+stepping the same distance past the Adam minimum raises it by more than three orders of magnitude.
+The Adam solution sits in a far narrower basin.
+
 <Figure src="/figures/adam-preconditioned.svg"
   alt="Adam's raw and preconditioned top eigenvalue against batch size. The preconditioned value is 50 to 90 times larger and approaches the edge-of-stability line."
   caption="One trained model per batch size, 128-example probe. Data from Table 3 of the report." />
