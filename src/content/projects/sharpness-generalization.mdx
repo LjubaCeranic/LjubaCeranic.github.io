@@ -1,0 +1,111 @@
+---
+title: 'Sharpness, batch size and generalization'
+summary: 'A controlled study of how batch size and the choice of SGD or Adam shape the curvature of the minimum a CNN finds, and whether curvature predicts test accuracy.'
+category: ml
+period: 'Spring 2026'
+context: 'CS-439 Optimization for Machine Learning, EPFL'
+team: 'With Alexandre Carel and Hervé Sérandour'
+tags: ['PyTorch', 'Hessian', 'Power iteration', 'SGD vs Adam', 'Experimental design']
+report: '/reports/OptML_report.pdf'
+code: 'https://github.com/Sobell13/opt-ml-project'
+metrics:
+  - { label: 'rise in SGD sharpness, batch 32 → 1024', value: '~23×' }
+  - { label: 'test accuracy across all 36 runs', value: '89–92%' }
+  - { label: "Adam's curvature in its own geometry vs raw Hessian", value: '50–90×' }
+  - { label: 'training runs (6 batch sizes × 2 optimizers × 3 seeds)', value: '36' }
+featured: true
+order: 2
+---
+import Figure from '../../components/Figure.astro';
+import Callout from '../../components/Callout.astro';
+
+## Question
+
+Networks that reach the same training loss can generalize differently. A popular explanation is
+the geometry of the minimum: large-batch training finds *sharp* minima (Keskar et al., 2017),
+and sharp minima are said to generalize worse. We tested this in a controlled setting, changing
+one factor at a time, and asked a second question: is the raw Hessian even the right ruler when
+comparing SGD with an adaptive optimizer like Adam?
+
+## Setup
+
+A small CNN (two convolutional blocks, about 0.1M parameters, so Hessian computations stay
+tractable) on Fashion-MNIST, trained for 30 epochs without weight decay. SGD used learning rate
+0.05 with momentum 0.9; Adam used $10^{-3}$. Each optimizer was run at batch sizes
+32, 64, 128, 256, 512 and 1024 with three seeds.
+
+All curvature is measured at the trained weights on the same fixed subset of 1,024 training
+examples, so every model is probed identically.
+
+**Top Hessian eigenvalue.** Estimated by 20 steps of power iteration on Hessian-vector products
+(double backpropagation), which never forms the Hessian explicitly:
+
+$$
+v_{k+1} = \frac{H v_k}{\lVert H v_k \rVert}, \qquad \lambda_{\max} \approx v_k^\top H v_k .
+$$
+
+**Random-direction sharpness.** The worst loss increase over 10 random unit directions $d$ at
+radius $\rho\lVert w\rVert$ with $\rho = 0.01$.
+
+**Preconditioned curvature.** Following Cohen et al. (2022), Adam effectively optimizes a
+rescaled landscape, so we also measure the top eigenvalue of
+
+$$
+P^{-1/2} H P^{-1/2}, \qquad P = \operatorname{diag}\!\left(\sqrt{\hat v} + \epsilon\right),
+$$
+
+where $\hat v$ is Adam's bias-corrected second-moment estimate. For SGD, $P = I$.
+
+## Results
+
+<Figure src="/figures/sharpness-vs-batch.svg"
+  alt="Top Hessian eigenvalue against batch size on a log scale. Both SGD and Adam rise with batch size; Adam sits about an order of magnitude higher."
+  caption="Mean over 3 seeds, error bars ±1 standard deviation. Redrawn from Table 2 of the report." />
+
+**Sharpness rises steeply with batch size for both optimizers.** For SGD the top eigenvalue grows
+from about 1.5 at batch 32 to about 33 at batch 1024, roughly 23×. Adam follows the same trend
+(about 23 to 141) but is 4× to 30× sharper than SGD at every batch size.
+
+<Figure src="/figures/accuracy-vs-sharpness.svg"
+  alt="Test accuracy against top Hessian eigenvalue. Points span two orders of magnitude in curvature but accuracy stays between about 89 and 92 percent."
+  caption="Each point is one optimizer and batch size (mean over 3 seeds). Data from Table 2 of the report." />
+
+**Yet sharpness barely tracks generalization.** Test accuracy stays in a narrow 89–92% band while
+curvature varies by more than two orders of magnitude. Adam's minima are up to ~30× sharper than
+SGD's, and Adam is still slightly *better* at small batch sizes. On this task raw sharpness is a
+weak predictor of generalization within an optimizer and an unreliable one across optimizers.
+
+<Figure src="/figures/adam-preconditioned.svg"
+  alt="Adam's raw and preconditioned top eigenvalue against batch size. The preconditioned value is 50 to 90 times larger and approaches the edge-of-stability line."
+  caption="One trained model per batch size, 128-example probe. Data from Table 3 of the report." />
+
+**The raw Hessian is the wrong ruler for Adam.** Measured in Adam's own preconditioned geometry,
+the top eigenvalue is 50–90× larger than the raw value and climbs toward Adam's edge-of-stability
+scale $38/\eta$. SGD's raw sharpness, by contrast, sits on the scale of its own threshold
+$2/\eta \approx 40$. Each optimizer stabilizes in a different geometry, so comparing raw Hessian
+eigenvalues across optimizers is not meaningful.
+
+### Full results
+
+| Optimizer | Batch | Top Hessian eig. | Test acc. (%) |
+| --- | ---: | ---: | ---: |
+| SGD | 32 | 1.45 ± 0.65 | 89.18 ± 0.33 |
+| SGD | 128 | 3.46 ± 0.75 | 91.26 ± 0.29 |
+| SGD | 1024 | 32.70 ± 3.23 | 91.34 ± 0.31 |
+| Adam | 32 | 22.96 ± 4.16 | 91.36 ± 0.11 |
+| Adam | 128 | 66.18 ± 14.09 | 92.05 ± 0.37 |
+| Adam | 1024 | 141.24 ± 14.73 | 89.28 ± 0.34 |
+
+All twelve configurations are in the [report](/reports/OptML_report.pdf), and the charts on this
+page are regenerated from `data/sharpness.csv` in this site's repository.
+
+## Why it matters for quant work
+
+The lesson carries over directly to model selection in finance: a diagnostic that is robustly
+correlated with a design choice (here, batch size and sharpness) is not automatically a predictor
+of out-of-sample performance, and a metric is only comparable across models when it is measured
+in the geometry each model actually uses.
+
+<Callout kind="todo" title="To add">
+  <p>A short "what I would do differently" note in your own words, and which parts of the code you wrote.</p>
+</Callout>

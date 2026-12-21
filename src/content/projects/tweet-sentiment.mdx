@@ -1,0 +1,67 @@
+---
+title: 'Neural architectures for tweet sentiment'
+summary: 'A controlled comparison of MLP, 1D CNN, LSTM and transformer encoder models on 2.5M tweets, measuring what each gains from more data and richer embeddings.'
+category: ml
+period: 'Autumn 2025'
+context: 'CS-433 Machine Learning, project 2, EPFL'
+team: 'With Ondrej Zedka and Rouzbeh Jeiranzadeh'
+tags: ['PyTorch', 'NLP', 'GloVe', 'CNN', 'LSTM', 'Transformers']
+report: '/reports/ML_project2_report.pdf'
+codeNote: 'private EPFL course repository'
+metrics:
+  - { label: '1D CNN validation accuracy (2.5M tweets, 100-d)', value: '86.25%' }
+  - { label: 'LSTM, same setting, at far higher compute', value: '86.31%' }
+  - { label: 'training tweets', value: '2.5M' }
+  - { label: 'architectures × 4 data/embedding settings', value: '4' }
+featured: true
+order: 3
+---
+import Figure from '../../components/Figure.astro';
+import Callout from '../../components/Callout.astro';
+
+## Question
+
+Tweets are short, noisy and informal. Smileys were stripped from the text, so a model has to infer
+sentiment from the remaining words alone. We asked which architecture gives the best accuracy per
+unit of compute, and how each one responds to more data and richer word embeddings.
+
+## Setup
+
+- **Embeddings:** GloVe vectors trained from scratch on the corpus co-occurrence statistics, at 20
+  and 100 dimensions.
+- **Data scale:** a 200k-tweet subset and the full 2.5M-tweet training set.
+- **Models:** an MLP baseline (no word order), a 1D CNN (convolution + global max pooling over
+  n-gram patterns), an LSTM, and a transformer encoder (6 layers, limited by compute).
+- **Engineering:** training on the full 2.5M set on consumer hardware required a lazy-loading
+  dataset that builds sequences on the fly instead of holding the corpus in memory.
+
+## Results
+
+<Figure src="/figures/tweet-sentiment-accuracy.svg"
+  alt="Grouped bar chart of best validation accuracy for four models across four data and embedding settings. On 2.5M tweets with 100-dimensional embeddings, the CNN, LSTM and transformer all reach about 86 percent; the MLP stays near 80 percent."
+  caption="Best validation accuracy per configuration. Redrawn from Tables 1–4 of the report." />
+
+| Model | 200k, 20-d | 200k, 100-d | 2.5M, 20-d | 2.5M, 100-d |
+| --- | ---: | ---: | ---: | ---: |
+| MLP | 73.14 | 79.00 | 73.21 | 79.95 |
+| 1D CNN | 82.53 | 82.37 | 85.98 | **86.25** |
+| LSTM | 79.40 | 83.35 | 84.29 | **86.31** |
+| Transformer encoder | 82.33 | 79.98 | 83.21 | 86.28 |
+
+- **Capacity decides who benefits from data.** The MLP barely improves from 200k to 2.5M tweets:
+  it is capacity-limited, not data-limited. The sequence models gain substantially.
+- **The 1D CNN matches the LSTM** (86.25% vs 86.31%) while being fully parallelisable and much
+  cheaper to train. For short informal text, local n-gram patterns carry most of the signal.
+- **The transformer did not beat the simpler models** here. At 20 minutes per epoch on the full
+  data, depth and tuning were limited by hardware. The small-data, 100-d configuration also showed
+  a clear train/validation gap (87.9% train), a sign of overfitting that disappeared with more data.
+
+## Why it matters for quant work
+
+Choosing a model is a cost–benefit decision: once a simpler, cheaper model reaches the same
+out-of-sample accuracy, the extra capacity is not worth paying for.
+
+<Callout title="About the code">
+  <p>The code lives in a private EPFL course repository and is not published, because EPFL reuses
+  projects between years. The full written report is linked above.</p>
+</Callout>

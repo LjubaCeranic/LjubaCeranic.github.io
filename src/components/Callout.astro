@@ -1,0 +1,8 @@
+---
+interface Props { kind?: 'note' | 'todo'; title?: string }
+const { kind = 'note', title } = Astro.props;
+---
+<div class={`callout ${kind}`}>
+  {title && <p><strong>{title}</strong></p>}
+  <slot />
+</div>

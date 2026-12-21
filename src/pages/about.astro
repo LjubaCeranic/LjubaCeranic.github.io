@@ -1,0 +1,111 @@
+---
+import { existsSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+import { SITE, url } from '../lib/site';
+
+// Drop a cv.pdf into public/ and the download button appears automatically.
+const hasCv = existsSync('public/cv.pdf');
+
+const education = [
+  {
+    when: '2025 – 2028',
+    title: 'MSc Quantum Science and Engineering (Quantum Information), EPFL',
+    detail: 'Expected average 83/100. Machine Learning, Optimization for ML, Foundations of Data Science, Fundamentals of Finance.',
+  },
+  {
+    when: '2021 – 2025',
+    title: 'BSc Physics, EPFL',
+    detail: 'Probability and Statistics, Statistical Physics, Data Analysis, Foundations in Financial Economics. Monte Carlo simulation, ODE/PDE solvers and numerical optimisation in MATLAB.',
+  },
+  {
+    when: '2020',
+    title: 'French Baccalauréat (Science), École Française de Belgrade',
+    detail: 'Mention très bien (highest honours).',
+  },
+];
+
+const experience = [
+  {
+    when: 'Nov 2024 – Nov 2026',
+    title: 'Evasan, Lausanne · Design & Business Development (part-time)',
+    points: [
+      'Built an insurance premium pricing model from customer profiles, claims and cost data, benchmarked on competitors.',
+      'Identified new target markets and customer segments for expansion from customer and market data.',
+    ],
+  },
+  {
+    when: 'Jul – Sep 2024',
+    title: 'BS Finance, Belgrade · Factoring Intern',
+    points: [
+      'Analysed client financial data on 200+ invoices and factoring deals (receivables financing) for financial reports.',
+      'Identified ways to streamline the internal factoring and invoice-discounting workflow.',
+    ],
+  },
+  {
+    when: 'Jul – Sep 2023',
+    title: 'Tinis Company, Belgrade · Accounting & Data Analytics Intern',
+    points: [
+      'Processed several hundred invoices and produced financial reports for an import and wholesale business.',
+      'Analysed data from large company databases and proposed changes to accounting workflows.',
+    ],
+  },
+  {
+    when: 'Jul – Sep 2022',
+    title: 'NIRAS, Belgrade · Consulting Intern',
+    points: [
+      'Built financial and economic analyses for a EUR 30m EBRD district heating project in 10 Serbian cities.',
+      'Tracked KPIs in Power BI and wrote analyses for lenders and stakeholders; the EBRD signed the loan in 2024.',
+    ],
+  },
+];
+---
+<Base title="About" description="Background, education and experience of Ljubomir Ceranic.">
+  <div class="container">
+    <p class="eyebrow">About</p>
+    <h1>{SITE.name}</h1>
+    <p class="lede">
+      Master's student in Quantum Science and Engineering at EPFL, after a BSc in Physics,
+      aiming for quantitative research and trading roles.
+    </p>
+    <p>
+      My background combines physics-style modelling (probability, statistical physics, Monte Carlo,
+      numerical optimisation) with machine learning and hands-on finance work: pricing an insurance
+      product, analysing factoring deals and building the financial case for an EBRD-funded
+      infrastructure project. My own projects focus on pricing under thin data and on careful,
+      reproducible evaluation.
+    </p>
+    <div class="actions">
+      {hasCv && <a class="btn primary" href={url('/cv.pdf')}>Download CV (PDF)</a>}
+      <a class="btn" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a class="btn" href={SITE.linkedin}>LinkedIn</a>
+      <a class="btn" href={SITE.github}>GitHub</a>
+    </div>
+
+    <h2>Education</h2>
+    <ul class="timeline">
+      {education.map((e) => (
+        <li><span class="when">{e.when}</span><div class="what"><strong>{e.title}</strong><p>{e.detail}</p></div></li>
+      ))}
+    </ul>
+
+    <h2>Experience</h2>
+    <ul class="timeline">
+      {experience.map((e) => (
+        <li>
+          <span class="when">{e.when}</span>
+          <div class="what"><strong>{e.title}</strong><ul>{e.points.map((p) => <li>{p}</li>)}</ul></div>
+        </li>
+      ))}
+    </ul>
+
+    <h2>Skills</h2>
+    <table>
+      <tbody>
+        <tr><th scope="row">Programming</th><td>Python (NumPy, pandas, PyTorch), R, SQL, C++, MATLAB; Excel, VBA (basic), Power BI</td></tr>
+        <tr><th scope="row">Quant methods</th><td>Statistical modelling and validation, Monte Carlo simulation, regression, optimisation</td></tr>
+        <tr><th scope="row">Languages</th><td>French, English, Serbian (bilingual); Russian (working proficiency)</td></tr>
+        <tr><th scope="row">Interests</th><td>Trading, competitive skiing (competed for Serbia, national top 5), chess</td></tr>
+      </tbody>
+    </table>
+  </div>
+</Base>

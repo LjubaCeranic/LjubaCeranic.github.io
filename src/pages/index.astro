@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { SITE, url } from '../lib/site';
+import { getProjects } from '../lib/projects';
+
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured);
+---
+<Base>
+  <div class="container wide">
+    <section>
+      <p class="eyebrow">{SITE.role}</p>
+      <h1>{SITE.name}</h1>
+      <p class="lede">
+        I build quantitative models, test them honestly, and write up what I find.
+        This site collects my projects in pricing, statistics and machine learning, each with the
+        method, the results and the code or report behind them.
+      </p>
+      <div class="actions">
+        <a class="btn primary" href={url('/projects')}>View projects</a>
+        <a class="btn" href={url('/about')}>About & CV</a>
+        <a class="btn" href={`mailto:${SITE.email}`}>Email</a>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="section-head">
+        <h2>Selected work</h2>
+        <a class="small" href={url('/projects')}>All projects →</a>
+      </div>
+      <div class="grid">
+        {featured.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="section-head"><h2>Next: systematic trading research</h2></div>
+      <div class="grid">
+        <div class="card placeholder">
+          <div class="meta"><span>Quant & pricing</span><span class="pill status-planned">Planned</span></div>
+          <h3>Strategy backtests on historical market data</h3>
+          <p>
+            A series of trading strategies, each tested on historical data with a held-out
+            period, realistic transaction costs and the full code. Write-ups will appear here
+            as they are finished.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

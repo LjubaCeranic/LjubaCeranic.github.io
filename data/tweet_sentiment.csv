@@ -1,0 +1,17 @@
+model,train_size,emb_dim,best_val_acc
+MLP,200k,20,0.7314
+MLP,200k,100,0.7900
+MLP,2.5M,20,0.7321
+MLP,2.5M,100,0.7995
+1D CNN,200k,20,0.8253
+1D CNN,200k,100,0.8237
+1D CNN,2.5M,20,0.8598
+1D CNN,2.5M,100,0.8625
+LSTM,200k,20,0.7940
+LSTM,2.5M,20,0.8429
+LSTM,200k,100,0.8335
+LSTM,2.5M,100,0.8631
+Transformer encoder,200k,20,0.8233
+Transformer encoder,200k,100,0.7998
+Transformer encoder,2.5M,20,0.8321
+Transformer encoder,2.5M,100,0.8628

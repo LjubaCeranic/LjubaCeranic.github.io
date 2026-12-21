@@ -1,0 +1,78 @@
+---
+title: 'Heart disease risk from survey data, from scratch'
+summary: 'Predicting coronary heart disease from a noisy, 90/10-imbalanced health survey with ~300 features, using models implemented from scratch in NumPy.'
+category: ml
+period: 'Autumn 2025'
+context: 'CS-433 Machine Learning, project 1, EPFL'
+team: 'With Ondrej Zedka and Rouzbeh Jeiranzadeh'
+tags: ['NumPy', 'Logistic regression', 'Class imbalance', 'Cross-validation', 'Feature engineering']
+report: '/reports/ML_project1_report.pdf'
+codeNote: 'private EPFL course repository'
+metrics:
+  - { label: 'F1 score on the AIcrowd test set', value: '0.433' }
+  - { label: 'class imbalance (negatives / positives)', value: '90/10' }
+  - { label: 'training samples', value: '238,588' }
+  - { label: 'model parameters after feature selection', value: '326' }
+order: 4
+---
+import Figure from '../../components/Figure.astro';
+import Callout from '../../components/Callout.astro';
+
+## Problem
+
+The BRFSS 2015 health survey is large, noisy and imbalanced: about 90% of respondents are negative
+for coronary heart disease, and there are nearly 300 mixed-type features. On data like this,
+accuracy is meaningless (predicting "no disease" for everyone scores 90%), so we optimised **F1**.
+The rule of the project: **no machine learning libraries and no pandas**, only NumPy. We implemented
+six estimators from scratch: linear regression by gradient descent and by SGD, least squares and ridge
+regression via the normal equations, and logistic and L2-regularised logistic regression by gradient
+descent. Cleaning, feature selection, polynomial expansion, k-fold cross-validation and the metrics
+were written by hand as well.
+
+## Method
+
+**Cleaning.** The survey encodes missing and refused answers with column-specific codes
+(7, 8, 9, 77, 99, 999, …). These were mapped to missing values; administrative columns and features
+more than 95% missing were dropped; the rest were imputed (mean for continuous, mode for categorical)
+and continuous features standardised.
+
+**Feature selection.** Keep features with $|r| \ge 0.05$ to the target and drop one of any pair
+correlated above 0.95. Expand to degree-2 polynomial terms (~2,500 features), then filter again with
+stricter thresholds ($|r| \ge 0.1$, inter-correlation $\le 0.75$).
+
+**Model.** Regularised logistic regression, trained by gradient descent on
+
+$$
+\mathcal{L}(w) = -\frac{1}{n}\sum_{i=1}^{n}\Big[y_i \log \sigma(x_i^\top w) + (1-y_i)\log\big(1-\sigma(x_i^\top w)\big)\Big] + \lambda \lVert w \rVert_2^2 .
+$$
+
+**Imbalance.** We tried several ways of handling the 90/10 split (majority-class undersampling,
+random oversampling and a class-weighted loss). The final model uses undersampling, then sweeps the
+decision threshold in steps of 0.005 to maximise F1 instead of using the default 0.5.
+
+<Figure src="/figures/heart-f1-threshold.png"
+  alt="F1 score against decision threshold, peaking around 0.44 at a threshold of 0.205."
+  caption="Threshold tuning: F1 peaks at a threshold of about 0.2, far below the default 0.5. Figure from the report." />
+
+**Regularisation.** $\lambda$ was chosen by 4-fold cross-validation over 15 values in $[0, 0.1]$.
+Validation loss rose monotonically with $\lambda$, so the final model uses no regularisation: with
+326 parameters and 238,588 training samples, overfitting was not the binding constraint.
+
+<Figure src="/figures/heart-cv-lambda.png"
+  alt="Train and validation loss against lambda; both increase linearly, with the minimum at lambda equal to zero."
+  caption="4-fold cross-validation: train and validation loss both increase with λ. Figure from the report." />
+
+## Result
+
+**F1 = 0.433** on the AIcrowd leaderboard test set.
+
+## Why it matters for quant work
+
+Rare events, noisy features and a metric that has to match the real objective are the everyday
+conditions of financial prediction. Writing the estimators by hand also means knowing exactly what
+each step does to the data.
+
+<Callout title="About the code">
+  <p>The code lives in a private EPFL course repository and is not published, because EPFL reuses
+  projects between years. The full written report is linked above.</p>
+</Callout>

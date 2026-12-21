@@ -1,0 +1,50 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url, CATEGORY_LABEL, STATUS_LABEL } from '../../lib/site';
+import { getProjects } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const d = project.data;
+const { Content } = await render(project);
+---
+<Base title={d.title} description={d.summary}>
+  <article class="container">
+    <header class="project-head">
+      <p class="eyebrow"><a href={url('/projects')}>Projects</a> / {CATEGORY_LABEL[d.category]}</p>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+      <div class="facts">
+        <span>{d.period}</span>
+        {d.context && <span>{d.context}</span>}
+        {d.team && <span>{d.team}</span>}
+        {d.status !== 'complete' && <span class={`pill status-${d.status}`}>{STATUS_LABEL[d.status]}</span>}
+      </div>
+      <div class="actions">
+        {d.report && <a class="btn primary" href={url(d.report)}>Read the report (PDF)</a>}
+        {d.code && <a class="btn" href={d.code}>Code on GitHub</a>}
+        {!d.code && d.codeNote && <span class="btn disabled" title={d.codeNote}>Code: {d.codeNote}</span>}
+      </div>
+      {d.tags.length > 0 && <div class="tags" style="margin-top:1rem">{d.tags.map((t) => <span class="pill">{t}</span>)}</div>}
+    </header>
+
+    {d.metrics.length > 0 && (
+      <div class="metrics">
+        {d.metrics.map((m) => (
+          <div class="metric"><div class="value">{m.value}</div><div class="label">{m.label}</div></div>
+        ))}
+      </div>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+    <hr />
+    <p class="small"><a href={url('/projects')}>← All projects</a></p>
+  </article>
+</Base>

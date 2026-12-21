@@ -1,0 +1,65 @@
+---
+title: 'Factoring with three oscillators and a qubit: what it really costs'
+summary: 'A single-author, 34-page analysis of a continuous-variable version of Shor’s algorithm, showing that its energy cost grows as 2^Θ(n²) and exceeds the mass-energy of the universe for two-digit numbers.'
+category: research
+period: 'Spring 2026'
+context: 'QUANT-401 Project in Quantum Science I, EPFL · supervised by Prof. Nicolas Macris · grade 5.25/6'
+team: 'Single author'
+tags: ['Quantum algorithms', 'Continuous variables', 'GKP states', 'Error bounds', 'Asymptotic analysis']
+report: '/reports/Shor_three_oscillators_report.pdf'
+metrics:
+  - { label: 'total energy scaling, n = ⌈log₂ N⌉', value: '2^Θ(n²)' }
+  - { label: 'factor above the universe’s mass-energy, two-digit N', value: '~10⁴³⁷' }
+  - { label: 'pages, single author', value: '34' }
+order: 5
+---
+import Figure from '../../components/Figure.astro';
+
+## Question
+
+Brenner, Caha, Coiteux-Roy and König proposed an algorithm that factors an integer $N$ using only
+**three bosonic oscillators and one qubit**, however large $N$ is. It reaches the polynomial-time
+complexity of Shor's algorithm by replacing modular arithmetic with real arithmetic on
+continuous-variable position states, and the discrete Fourier transform with a homodyne
+$P$-quadrature measurement. A constant number of modes sounds like a free lunch. The report asks
+what it would actually cost to run.
+
+## What the report does
+
+- Develops the continuous-variable formalism from scratch: canonical operators, squeezed states,
+  approximate position eigenstates and GKP (Gottesman–Kitaev–Preskill) comb states.
+- Derives the action of every gate in the circuit, analyses the idealised algorithm in full, and
+  proves correctness of the physical, finitely-squeezed version together with its error bounds.
+- Computes the energy budget the protocol's own parameters imply.
+
+## The energetic analysis
+
+The GKP states the algorithm needs must be extremely tightly squeezed, and squeezing costs energy.
+With the paper's parameters the dominant mode's mean energy is
+
+$$
+\langle H_{\text{tot}} \rangle \approx \frac{\hbar\omega}{2}\, 2^{36 n^2}, \qquad n = \lceil \log_2 N \rceil ,
+$$
+
+exponential in the *square* of the bit length.
+
+<Figure src="/figures/shor-energy.svg"
+  alt="Log-scale energy against bit length n. The curve crosses the mass-energy of the observable universe at n of about 3 and reaches 10 to the 507 joules for a two-digit number and 10 to the 1059 joules for a three-digit number."
+  caption="Computed from the report's scaling formula with ħω = 10⁻²⁴ J (a ~10 GHz microwave cavity)." />
+
+- For a **two-digit** modulus the energy already exceeds the mass-energy of the observable universe
+  (~4 × 10⁶⁹ J) by a factor of about 10⁴³⁷; for a **three-digit** modulus, by about 990 orders of
+  magnitude.
+- Because the exponent grows as $n^2$, one extra bit multiplies the cost by $2^{36(2n+1)}$. The cost
+  jumps from nuclear-arsenal scale (n = 2) to beyond the universe (n = 3) in a single bit; no integer
+  lands at a stellar or galactic scale.
+- In occupation-number terms, the dominant mode would sit at roughly its 10¹⁰⁸³-th energy level for
+  a three-digit modulus.
+
+**Conclusion:** the protocol buys a constant number of modes at the price of an energy requirement
+that is not merely impractical but unphysical.
+
+## Why it matters for quant work
+
+Taking a published result and asking what its assumptions cost in practice is the same habit that
+separates a backtest from a tradable strategy.

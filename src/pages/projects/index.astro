@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { CATEGORY_LABEL } from '../../lib/site';
+import { getProjects } from '../../lib/projects';
+
+const projects = await getProjects();
+const groups = (['quant', 'ml', 'research'] as const)
+  .map((c) => ({ key: c, label: CATEGORY_LABEL[c], items: projects.filter((p) => p.data.category === c) }))
+  .filter((g) => g.items.length > 0);
+const intro: Record<string, string> = {
+  quant: 'Pricing, valuation and trading research.',
+  ml: 'Course projects from EPFL machine learning and optimisation courses.',
+  research: 'Quantum information projects, with the emphasis on careful derivation and error analysis.',
+};
+---
+<Base title="Projects" description="Quant, machine learning and quantum research projects with results and code.">
+  <div class="container wide">
+    <h1>Projects</h1>
+    <p class="lede">Each page states the question, the method, the results and their limits, and links to the code or report.</p>
+    {groups.map((g) => (
+      <section class="block">
+        <h2>{g.label}</h2>
+        <p class="muted">{intro[g.key]}</p>
+        <div class="grid">{g.items.map((p) => <ProjectCard project={p} />)}</div>
+      </section>
+    ))}
+  </div>
+</Base>

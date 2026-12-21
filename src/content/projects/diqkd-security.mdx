@@ -1,0 +1,33 @@
+---
+title: 'Device-independent QKD: rebuilding a security analysis'
+summary: 'Rebuilding the security analysis of Zhang et al. (Nature, 2022) from raw detector counts to secret-key rate, with confidence intervals on the CHSH value and bit error rate.'
+category: research
+status: in-progress
+period: 'Feb 2026 – present'
+context: 'Quantum research project, EPFL'
+tags: ['Quantum cryptography', 'Statistical estimation', 'Confidence intervals', 'Python']
+order: 6
+---
+import Callout from '../../components/Callout.astro';
+
+## Goal
+
+Device-independent quantum key distribution (DIQKD) certifies a secret key without trusting the
+devices that produce it: security follows from the observed violation of a Bell inequality alone.
+This project rebuilds the security analysis of the DIQKD experiment of Zhang et al. (*Nature*, 2022)
+end to end, starting from the raw detector counts:
+
+1. Estimate the CHSH value $S$ and the quantum bit error rate $Q$ from the counts, with confidence
+   intervals.
+2. Propagate those estimates and their uncertainty into a secret-key rate.
+
+The statistical side, turning finite, noisy counts into a defensible estimate with honest error
+bars, is the part most relevant to quantitative finance.
+
+<Callout kind="todo" title="To add when the project is done">
+  <ul>
+    <li>The key-rate formula used and the finite-size treatment.</li>
+    <li>Estimated S and Q with confidence intervals, compared with the published values.</li>
+    <li>A chart of key rate against the CHSH value, and the code or report link.</li>
+  </ul>
+</Callout>

@@ -1,0 +1,46 @@
+---
+title: 'SkinAppraisal: pricing a thin, illiquid market'
+summary: 'A pricing and valuation engine for Counter-Strike 2 skins, focused on rare pattern-based items where the last sale says little about value.'
+category: quant
+status: in-progress
+period: 'Mar 2026 – present'
+context: 'Personal project'
+tags: ['Valuation', 'Illiquid markets', 'Comparables', 'Statistical modelling', 'Python']
+featured: true
+order: 1
+---
+import Callout from '../../components/Callout.astro';
+
+## The problem
+
+Counter-Strike 2 skins are in-game items traded on an active resale market. Common items trade
+often and have a clear market price. Rare items do not: their value depends on attributes such
+as wear, the exact pattern and applied stickers, and many of them trade only a handful of times.
+In that regime the last observed sale is a poor estimate of value. It may be stale, it may
+reflect one motivated buyer, and it says nothing about an item with a slightly different pattern.
+
+This is the same problem a desk faces when marking an illiquid asset: too few direct
+observations, so value has to be inferred from comparable trades and a model.
+
+## Approach
+
+SkinAppraisal values each item from two sources of information:
+
+- **Comparable recent sales**, matched on the attributes that drive price: wear, pattern and stickers.
+- **A statistical model fitted on past trades**, which fills in where comparables are sparse.
+
+The engine works end to end today and is under active development.
+
+<Callout kind="todo" title="To add before publishing">
+  <ul>
+    <li>Data: source, number of trades, date range and how sales were cleaned.</li>
+    <li>Model specification, with the equations and how comparables and model are combined.</li>
+    <li>Validation: pricing error on held-out sales, compared with "last sale" as a naive baseline.</li>
+    <li>One calibration chart (predicted vs realised price) and one example valuation.</li>
+    <li>Link to the code, or a note on what is public.</li>
+  </ul>
+</Callout>
+
+## What it shows
+
+Valuation with thin data, choice of comparables, and honest out-of-sample testing of a pricing model.
