@@ -7,7 +7,7 @@ context: 'CS-433 Machine Learning, project 1, EPFL'
 team: 'With Ondrej Zedka and Rouzbeh Jeiranzadeh'
 tags: ['NumPy', 'Logistic regression', 'Class imbalance', 'Cross-validation', 'Feature engineering']
 report: '/reports/ML_project1_report.pdf'
-codeNote: 'private EPFL course repository'
+code: 'https://github.com/LjubaCeranic/heart-disease-risk-numpy'
 metrics:
   - { label: 'F1 score on the AIcrowd test set', value: '0.433' }
   - { label: 'class imbalance (negatives / positives)', value: '90/10' }
@@ -16,7 +16,6 @@ metrics:
 order: 4
 ---
 import Figure from '../../components/Figure.astro';
-import Callout from '../../components/Callout.astro';
 
 ## Problem
 
@@ -72,7 +71,3 @@ Rare events, noisy features and a metric that has to match the real objective ar
 conditions of financial prediction. Writing the estimators by hand also means knowing exactly what
 each step does to the data.
 
-<Callout title="About the code">
-  <p>The code lives in a private EPFL course repository and is not published, because EPFL reuses
-  projects between years. The full written report is linked above.</p>
-</Callout>

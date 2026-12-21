@@ -7,7 +7,7 @@ context: 'CS-433 Machine Learning, project 2, EPFL'
 team: 'With Ondrej Zedka and Rouzbeh Jeiranzadeh'
 tags: ['PyTorch', 'NLP', 'GloVe', 'CNN', 'LSTM', 'Transformers']
 report: '/reports/ML_project2_report.pdf'
-codeNote: 'private EPFL course repository'
+code: 'https://github.com/LjubaCeranic/tweet-sentiment-architectures'
 metrics:
   - { label: '1D CNN validation accuracy (2.5M tweets, 100-d)', value: '86.25%' }
   - { label: 'LSTM, same setting, at far higher compute', value: '86.31%' }
@@ -17,7 +17,6 @@ featured: true
 order: 3
 ---
 import Figure from '../../components/Figure.astro';
-import Callout from '../../components/Callout.astro';
 
 ## Question
 
@@ -61,7 +60,3 @@ unit of compute, and how each one responds to more data and richer word embeddin
 Choosing a model is a cost–benefit decision: once a simpler, cheaper model reaches the same
 out-of-sample accuracy, the extra capacity is not worth paying for.
 
-<Callout title="About the code">
-  <p>The code lives in a private EPFL course repository and is not published, because EPFL reuses
-  projects between years. The full written report is linked above.</p>
-</Callout>
