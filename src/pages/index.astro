@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import RandomWalk from '../components/RandomWalk.astro';
+import ProjectRow from '../components/ProjectRow.astro';
 import { SITE, url } from '../lib/site';
 import { getProjects } from '../lib/projects';
 
@@ -8,45 +9,42 @@ const projects = await getProjects();
 const featured = projects.filter((p) => p.data.featured);
 ---
 <Base>
-  <div class="container wide">
-    <section>
-      <p class="eyebrow">{SITE.role}</p>
-      <h1>{SITE.name}</h1>
-      <p class="lede">
-        I build quantitative models, test them honestly, and write up what I find.
-        This site collects my projects in pricing, statistics and machine learning, each with the
-        method, the results and the code or report behind them.
-      </p>
-      <div class="actions">
-        <a class="btn primary" href={url('/projects')}>View projects</a>
-        <a class="btn" href={url('/about')}>About & CV</a>
-        <a class="btn" href={`mailto:${SITE.email}`}>Email</a>
-      </div>
-    </section>
+  <RandomWalk />
 
-    <section class="block">
-      <div class="section-head">
-        <h2>Selected work</h2>
-        <a class="small" href={url('/projects')}>All projects →</a>
-      </div>
-      <div class="grid">
-        {featured.map((p) => <ProjectCard project={p} />)}
-      </div>
-    </section>
+  <section class="intro">
+    <h1>Ljubomir Ceranic</h1>
+    <p>
+      MSc student in Quantum Science &amp; Engineering at EPFL, working toward quantitative research
+      and trading.
+    </p>
+    <p class="muted">
+      I build models, test them out of sample, and write up what holds and what doesn't. Pricing
+      under thin data, statistics, machine learning, and soon systematic trading research.
+    </p>
+  </section>
 
-    <section class="block">
-      <div class="section-head"><h2>Next: systematic trading research</h2></div>
-      <div class="grid">
-        <div class="card placeholder">
-          <div class="meta"><span>Quant & pricing</span><span class="pill status-planned">Planned</span></div>
-          <h3>Strategy backtests on historical market data</h3>
-          <p>
-            A series of trading strategies, each tested on historical data with a held-out
-            period, realistic transaction costs and the full code. Write-ups will appear here
-            as they are finished.
-          </p>
-        </div>
+  <div class="label">selected work <span class="count">{String(featured.length).padStart(2, '0')}</span></div>
+  <ul class="rows">
+    {featured.map((p, i) => <ProjectRow project={p} index={i + 1} />)}
+  </ul>
+  <p class="small" style="margin-top:1rem"><a href={url('/projects')}>all projects →</a></p>
+
+  <div class="label">next</div>
+  <ul class="rows">
+    <li>
+      <div class="row planned">
+        <span class="idx">··</span>
+        <span class="title">Systematic strategy backtests</span>
+        <span class="year">2027</span>
+        <span class="desc">Trading strategies tested on historical market data, with a held-out period, transaction costs and full code.</span>
       </div>
-    </section>
-  </div>
+    </li>
+  </ul>
+
+  <div class="label">contact</div>
+  <dl class="kv">
+    <dt>email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+    <dt>github</dt><dd><a href={SITE.github}>LjubaCeranic</a></dd>
+    <dt>linkedin</dt><dd><a href={SITE.linkedin}>ljubomirceranic</a></dd>
+  </dl>
 </Base>

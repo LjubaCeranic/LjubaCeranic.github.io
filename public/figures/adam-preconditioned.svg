@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="446.752069pt" height="271.439531pt" viewBox="0 0 446.752069 271.439531" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="445.580215pt" height="273.595156pt" viewBox="0 0 445.580215 273.595156" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -20,169 +20,169 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 271.439531 
-L 446.752069 271.439531 
-L 446.752069 0 
+   <path d="M 0 273.595156 
+L 445.580215 273.595156 
+L 445.580215 0 
 L 0 0 
 z
 " style="fill: #ffffff"/>
   </g>
   <g id="axes_1">
    <g id="patch_2">
-    <path d="M 45.060859 234.738672 
-L 439.552069 234.738672 
-L 439.552069 22.318125 
-L 45.060859 22.318125 
+    <path d="M 41.453906 238.894375 
+L 430.925975 238.894375 
+L 430.925975 21.616719 
+L 41.453906 21.616719 
 z
 " style="fill: #ffffff"/>
    </g>
    <g id="matplotlib.axis_1">
     <g id="xtick_1">
      <g id="line2d_1">
-      <path d="M 70.997789 234.738672 
-L 70.997789 22.318125 
-" clip-path="url(#p49aa8e8ce9)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 67.060839 238.894375 
+L 67.060839 21.616719 
+" clip-path="url(#p566ae82b3f)" style="fill: none; stroke: #eeeeee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_2"/>
      <g id="text_1">
-      <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #666666" x="70.997789" y="246.596094" transform="rotate(-0 70.997789 246.596094)">64</text>
+      <text style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; fill: #6b6b6b" x="67.060839" y="249.992031" transform="rotate(-0 67.060839 249.992031)">64</text>
      </g>
     </g>
     <g id="xtick_2">
      <g id="line2d_3">
-      <path d="M 139.521259 234.738672 
-L 139.521259 22.318125 
-" clip-path="url(#p49aa8e8ce9)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 134.71248 238.894375 
+L 134.71248 21.616719 
+" clip-path="url(#p566ae82b3f)" style="fill: none; stroke: #eeeeee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_4"/>
      <g id="text_2">
-      <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #666666" x="139.521259" y="246.596094" transform="rotate(-0 139.521259 246.596094)">128</text>
+      <text style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; fill: #6b6b6b" x="134.71248" y="249.992031" transform="rotate(-0 134.71248 249.992031)">128</text>
      </g>
     </g>
     <g id="xtick_3">
      <g id="line2d_5">
-      <path d="M 208.044729 234.738672 
-L 208.044729 22.318125 
-" clip-path="url(#p49aa8e8ce9)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 202.36412 238.894375 
+L 202.36412 21.616719 
+" clip-path="url(#p566ae82b3f)" style="fill: none; stroke: #eeeeee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_6"/>
      <g id="text_3">
-      <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #666666" x="208.044729" y="246.596094" transform="rotate(-0 208.044729 246.596094)">256</text>
+      <text style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; fill: #6b6b6b" x="202.36412" y="249.992031" transform="rotate(-0 202.36412 249.992031)">256</text>
      </g>
     </g>
     <g id="xtick_4">
      <g id="line2d_7">
-      <path d="M 276.568199 234.738672 
-L 276.568199 22.318125 
-" clip-path="url(#p49aa8e8ce9)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 270.015761 238.894375 
+L 270.015761 21.616719 
+" clip-path="url(#p566ae82b3f)" style="fill: none; stroke: #eeeeee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_8"/>
      <g id="text_4">
-      <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #666666" x="276.568199" y="246.596094" transform="rotate(-0 276.568199 246.596094)">512</text>
+      <text style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; fill: #6b6b6b" x="270.015761" y="249.992031" transform="rotate(-0 270.015761 249.992031)">512</text>
      </g>
     </g>
     <g id="xtick_5">
      <g id="line2d_9">
-      <path d="M 345.091669 234.738672 
-L 345.091669 22.318125 
-" clip-path="url(#p49aa8e8ce9)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 337.667402 238.894375 
+L 337.667402 21.616719 
+" clip-path="url(#p566ae82b3f)" style="fill: none; stroke: #eeeeee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_10"/>
      <g id="text_5">
-      <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #666666" x="345.091669" y="246.596094" transform="rotate(-0 345.091669 246.596094)">1024</text>
+      <text style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; fill: #6b6b6b" x="337.667402" y="249.992031" transform="rotate(-0 337.667402 249.992031)">1024</text>
      </g>
     </g>
     <g id="text_6">
-     <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #666666" x="242.306464" y="261.596953" transform="rotate(-0 242.306464 261.596953)">Mini-batch size</text>
+     <text style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; fill: #6b6b6b" x="236.189941" y="263.992813" transform="rotate(-0 236.189941 263.992813)">Mini-batch size</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
     <g id="ytick_1">
      <g id="line2d_11">
-      <path d="M 45.060859 234.738672 
-L 439.552069 234.738672 
-" clip-path="url(#p49aa8e8ce9)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 41.453906 238.894375 
+L 430.925975 238.894375 
+" clip-path="url(#p566ae82b3f)" style="fill: none; stroke: #eeeeee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_12"/>
      <g id="text_7">
       <!-- $\mathdefault{10^{1}}$ -->
-      <g style="fill: #666666" transform="translate(22.200859 239.853672)">
+      <g style="fill: #6b6b6b" transform="translate(21.253906 243.544375)">
        <text>
-        <tspan x="0" y="-0.846063" style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">1</tspan>
-        <tspan x="6.998535" y="-0.846063" style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">0</tspan>
-        <tspan x="14.102344" y="-5.389063" style="font-size: 7.7px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">1</tspan>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">1</tspan>
+        <tspan x="6.020508" y="-0.762187" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">0</tspan>
+        <tspan x="12.136719" y="-4.892187" style="font-size: 7px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">1</tspan>
        </text>
       </g>
      </g>
     </g>
     <g id="ytick_2">
      <g id="line2d_13">
-      <path d="M 45.060859 183.872794 
-L 439.552069 183.872794 
-" clip-path="url(#p49aa8e8ce9)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 41.453906 186.865422 
+L 430.925975 186.865422 
+" clip-path="url(#p566ae82b3f)" style="fill: none; stroke: #eeeeee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_14"/>
      <g id="text_8">
       <!-- $\mathdefault{10^{2}}$ -->
-      <g style="fill: #666666" transform="translate(22.200859 189.042794)">
+      <g style="fill: #6b6b6b" transform="translate(21.253906 191.565422)">
        <text>
-        <tspan x="0" y="-0.736688" style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">1</tspan>
-        <tspan x="6.998535" y="-0.736688" style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">0</tspan>
-        <tspan x="14.102344" y="-5.279688" style="font-size: 7.7px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">2</tspan>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">1</tspan>
+        <tspan x="6.020508" y="-0.674688" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">0</tspan>
+        <tspan x="12.136719" y="-4.804688" style="font-size: 7px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">2</tspan>
        </text>
       </g>
      </g>
     </g>
     <g id="ytick_3">
      <g id="line2d_15">
-      <path d="M 45.060859 133.006917 
-L 439.552069 133.006917 
-" clip-path="url(#p49aa8e8ce9)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 41.453906 134.836469 
+L 430.925975 134.836469 
+" clip-path="url(#p566ae82b3f)" style="fill: none; stroke: #eeeeee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_16"/>
      <g id="text_9">
       <!-- $\mathdefault{10^{3}}$ -->
-      <g style="fill: #666666" transform="translate(22.200859 138.176917)">
+      <g style="fill: #6b6b6b" transform="translate(21.253906 139.536469)">
        <text>
-        <tspan x="0" y="-0.736688" style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">1</tspan>
-        <tspan x="6.998535" y="-0.736688" style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">0</tspan>
-        <tspan x="14.102344" y="-5.279688" style="font-size: 7.7px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">3</tspan>
+        <tspan x="0" y="-0.674688" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">1</tspan>
+        <tspan x="6.020508" y="-0.674688" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">0</tspan>
+        <tspan x="12.136719" y="-4.804688" style="font-size: 7px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">3</tspan>
        </text>
       </g>
      </g>
     </g>
     <g id="ytick_4">
      <g id="line2d_17">
-      <path d="M 45.060859 82.141039 
-L 439.552069 82.141039 
-" clip-path="url(#p49aa8e8ce9)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 41.453906 82.807516 
+L 430.925975 82.807516 
+" clip-path="url(#p566ae82b3f)" style="fill: none; stroke: #eeeeee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_18"/>
      <g id="text_10">
       <!-- $\mathdefault{10^{4}}$ -->
-      <g style="fill: #666666" transform="translate(22.200859 87.256039)">
+      <g style="fill: #6b6b6b" transform="translate(21.253906 87.457516)">
        <text>
-        <tspan x="0" y="-0.846063" style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">1</tspan>
-        <tspan x="6.998535" y="-0.846063" style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">0</tspan>
-        <tspan x="14.102344" y="-5.389063" style="font-size: 7.7px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">4</tspan>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">1</tspan>
+        <tspan x="6.020508" y="-0.762187" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">0</tspan>
+        <tspan x="12.136719" y="-4.892187" style="font-size: 7px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">4</tspan>
        </text>
       </g>
      </g>
     </g>
     <g id="ytick_5">
      <g id="line2d_19">
-      <path d="M 45.060859 31.275161 
-L 439.552069 31.275161 
-" clip-path="url(#p49aa8e8ce9)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+      <path d="M 41.453906 30.778563 
+L 430.925975 30.778563 
+" clip-path="url(#p566ae82b3f)" style="fill: none; stroke: #eeeeee; stroke-width: 0.8; stroke-linecap: square"/>
      </g>
      <g id="line2d_20"/>
      <g id="text_11">
       <!-- $\mathdefault{10^{5}}$ -->
-      <g style="fill: #666666" transform="translate(22.200859 36.390161)">
+      <g style="fill: #6b6b6b" transform="translate(21.253906 35.428563)">
        <text>
-        <tspan x="0" y="-0.846063" style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">1</tspan>
-        <tspan x="6.998535" y="-0.846063" style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">0</tspan>
-        <tspan x="14.102344" y="-5.389063" style="font-size: 7.7px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">5</tspan>
+        <tspan x="0" y="-0.762187" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">1</tspan>
+        <tspan x="6.020508" y="-0.762187" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">0</tspan>
+        <tspan x="12.136719" y="-4.892187" style="font-size: 7px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">5</tspan>
        </text>
       </g>
      </g>
@@ -284,18 +284,18 @@ L 439.552069 31.275161
      <g id="line2d_52"/>
     </g>
     <g id="text_12">
-     <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: middle; fill: #666666" x="15.558281" y="128.528398" transform="rotate(-90 15.558281 128.528398)">Adam top eigenvalue (log)</text>
+     <text style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; fill: #6b6b6b" x="14.851563" y="130.255547" transform="rotate(-90 14.851563 130.255547)">Adam top eigenvalue (log)</text>
     </g>
    </g>
    <g id="line2d_53">
-    <path d="M 70.997789 206.31947 
-L 139.521259 203.622829 
-L 208.044729 191.752018 
-L 276.568199 187.307575 
-L 345.091669 179.335641 
-" clip-path="url(#p49aa8e8ce9)" style="fill: none; stroke: #257de0; stroke-width: 2; stroke-linecap: square"/>
+    <path d="M 67.060839 209.825353 
+L 134.71248 207.067052 
+L 202.36412 194.924809 
+L 270.015761 190.378741 
+L 337.667402 182.224524 
+" clip-path="url(#p566ae82b3f)" style="fill: none; stroke: #0a0a0a; stroke-width: 2; stroke-linecap: square"/>
     <defs>
-     <path id="m3b97cdc1b1" d="M 0 3.5 
+     <path id="m212daa9dd3" d="M 0 3.5 
 C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
 C 3.131218 1.81853 3.5 0.928211 3.5 0 
 C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
@@ -307,23 +307,23 @@ C -1.81853 3.131218 -0.928211 3.5 0 3.5
 z
 " style="stroke: #ffffff; stroke-width: 1.5"/>
     </defs>
-    <g clip-path="url(#p49aa8e8ce9)">
-     <use xlink:href="#m3b97cdc1b1" x="70.997789" y="206.31947" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#m3b97cdc1b1" x="139.521259" y="203.622829" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#m3b97cdc1b1" x="208.044729" y="191.752018" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#m3b97cdc1b1" x="276.568199" y="187.307575" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#m3b97cdc1b1" x="345.091669" y="179.335641" style="fill: #257de0; stroke: #ffffff; stroke-width: 1.5"/>
+    <g clip-path="url(#p566ae82b3f)">
+     <use xlink:href="#m212daa9dd3" x="67.060839" y="209.825353" style="fill: #0a0a0a; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#m212daa9dd3" x="134.71248" y="207.067052" style="fill: #0a0a0a; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#m212daa9dd3" x="202.36412" y="194.924809" style="fill: #0a0a0a; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#m212daa9dd3" x="270.015761" y="190.378741" style="fill: #0a0a0a; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#m212daa9dd3" x="337.667402" y="182.224524" style="fill: #0a0a0a; stroke: #ffffff; stroke-width: 1.5"/>
     </g>
    </g>
    <g id="line2d_54">
-    <path d="M 70.997789 117.203229 
-L 139.521259 112.21556 
-L 208.044729 104.381201 
-L 276.568199 90.502007 
-L 345.091669 79.136345 
-" clip-path="url(#p49aa8e8ce9)" style="fill: none; stroke: #f47230; stroke-width: 2; stroke-linecap: square"/>
+    <path d="M 67.060839 118.671421 
+L 134.71248 113.569707 
+L 202.36412 105.556211 
+L 270.015761 91.359662 
+L 337.667402 79.734118 
+" clip-path="url(#p566ae82b3f)" style="fill: none; stroke: #ff3b00; stroke-width: 2; stroke-linecap: square"/>
     <defs>
-     <path id="m164ee1d7c6" d="M 0 3.5 
+     <path id="m30ab59021a" d="M 0 3.5 
 C 0.928211 3.5 1.81853 3.131218 2.474874 2.474874 
 C 3.131218 1.81853 3.5 0.928211 3.5 0 
 C 3.5 -0.928211 3.131218 -1.81853 2.474874 -2.474874 
@@ -335,78 +335,78 @@ C -1.81853 3.131218 -0.928211 3.5 0 3.5
 z
 " style="stroke: #ffffff; stroke-width: 1.5"/>
     </defs>
-    <g clip-path="url(#p49aa8e8ce9)">
-     <use xlink:href="#m164ee1d7c6" x="70.997789" y="117.203229" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#m164ee1d7c6" x="139.521259" y="112.21556" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#m164ee1d7c6" x="208.044729" y="104.381201" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#m164ee1d7c6" x="276.568199" y="90.502007" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.5"/>
-     <use xlink:href="#m164ee1d7c6" x="345.091669" y="79.136345" style="fill: #f47230; stroke: #ffffff; stroke-width: 1.5"/>
+    <g clip-path="url(#p566ae82b3f)">
+     <use xlink:href="#m30ab59021a" x="67.060839" y="118.671421" style="fill: #ff3b00; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#m30ab59021a" x="134.71248" y="113.569707" style="fill: #ff3b00; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#m30ab59021a" x="202.36412" y="105.556211" style="fill: #ff3b00; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#m30ab59021a" x="270.015761" y="91.359662" style="fill: #ff3b00; stroke: #ffffff; stroke-width: 1.5"/>
+     <use xlink:href="#m30ab59021a" x="337.667402" y="79.734118" style="fill: #ff3b00; stroke: #ffffff; stroke-width: 1.5"/>
     </g>
    </g>
    <g id="line2d_55">
-    <path d="M 45.060859 52.649838 
-L 439.552069 52.649838 
-" clip-path="url(#p49aa8e8ce9)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: #666666"/>
+    <path d="M 41.453906 52.641982 
+L 430.925975 52.641982 
+" clip-path="url(#p566ae82b3f)" style="fill: none; stroke-dasharray: 4,3; stroke-dashoffset: 0; stroke: #6b6b6b"/>
    </g>
    <g id="patch_3">
-    <path d="M 45.060859 234.738672 
-L 45.060859 22.318125 
-" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 41.453906 238.894375 
+L 41.453906 21.616719 
+" style="fill: none; stroke: #eeeeee; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="patch_4">
-    <path d="M 45.060859 234.738672 
-L 439.552069 234.738672 
-" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+    <path d="M 41.453906 238.894375 
+L 430.925975 238.894375 
+" style="fill: none; stroke: #eeeeee; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
    <g id="text_13">
-    <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #191919" x="353.091669" y="182.193493" transform="rotate(-0 353.091669 182.193493)">Raw Hessian</text>
+    <text style="font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; text-anchor: start; fill: #0a0a0a" x="345.667402" y="185.082376" transform="rotate(-0 345.667402 185.082376)">Raw Hessian</text>
    </g>
    <g id="text_14">
-    <text style="font-size: 11px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #191919" x="353.091669" y="81.994197" transform="rotate(-0 353.091669 81.994197)">Preconditioned</text>
+    <text style="font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; text-anchor: start; fill: #0a0a0a" x="345.667402" y="82.59197" transform="rotate(-0 345.667402 82.59197)">Preconditioned</text>
    </g>
    <g id="text_15">
     <!-- Adam edge of stability, $38/\eta$ -->
-    <g style="fill: #666666" transform="translate(70.997789 46.649838)">
+    <g style="fill: #6b6b6b" transform="translate(67.060839 46.641982)">
      <text>
-      <tspan x="0" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">A</tspan>
-      <tspan x="6.84082" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">d</tspan>
-      <tspan x="13.188477" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">a</tspan>
-      <tspan x="19.316406" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">m</tspan>
-      <tspan x="29.057617" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666"> </tspan>
-      <tspan x="32.236328" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">e</tspan>
-      <tspan x="38.388672" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">d</tspan>
-      <tspan x="44.736328" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">g</tspan>
-      <tspan x="51.083984" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">e</tspan>
-      <tspan x="57.236328" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666"> </tspan>
-      <tspan x="60.415039" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">o</tspan>
-      <tspan x="66.533203" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">f</tspan>
-      <tspan x="70.053711" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666"> </tspan>
-      <tspan x="73.232422" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">s</tspan>
-      <tspan x="78.442383" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">t</tspan>
-      <tspan x="82.363281" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">a</tspan>
-      <tspan x="88.491211" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">b</tspan>
-      <tspan x="94.838867" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">i</tspan>
-      <tspan x="97.617188" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">l</tspan>
-      <tspan x="100.395508" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">i</tspan>
-      <tspan x="103.173828" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">t</tspan>
-      <tspan x="107.094727" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">y</tspan>
-      <tspan x="113.012695" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">,</tspan>
-      <tspan x="116.191406" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666"> </tspan>
-      <tspan x="119.370117" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">3</tspan>
-      <tspan x="125.732422" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">8</tspan>
-      <tspan x="132.094727" y="-0.40625" style="font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">/</tspan>
-      <tspan x="135.463867" y="-0.40625" style="font-style: oblique; font-size: 10px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; fill: #666666">η</tspan>
+      <tspan x="0" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">A</tspan>
+      <tspan x="6.020508" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">d</tspan>
+      <tspan x="12.041016" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">a</tspan>
+      <tspan x="18.061523" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">m</tspan>
+      <tspan x="24.082031" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b"> </tspan>
+      <tspan x="30.102539" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">e</tspan>
+      <tspan x="36.123047" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">d</tspan>
+      <tspan x="42.143555" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">g</tspan>
+      <tspan x="48.164062" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">e</tspan>
+      <tspan x="54.18457" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b"> </tspan>
+      <tspan x="60.205078" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">o</tspan>
+      <tspan x="66.225586" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">f</tspan>
+      <tspan x="72.246094" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b"> </tspan>
+      <tspan x="78.266602" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">s</tspan>
+      <tspan x="84.287109" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">t</tspan>
+      <tspan x="90.307617" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">a</tspan>
+      <tspan x="96.328125" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">b</tspan>
+      <tspan x="102.348633" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">i</tspan>
+      <tspan x="108.369141" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">l</tspan>
+      <tspan x="114.389648" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">i</tspan>
+      <tspan x="120.410156" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">t</tspan>
+      <tspan x="126.430664" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">y</tspan>
+      <tspan x="132.451172" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b">,</tspan>
+      <tspan x="138.47168" y="-0.34375" style="font-size: 10px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; fill: #6b6b6b"> </tspan>
+      <tspan x="144.492188" y="-0.34375" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #6b6b6b">3</tspan>
+      <tspan x="150.854492" y="-0.34375" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #6b6b6b">8</tspan>
+      <tspan x="157.216797" y="-0.34375" style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #6b6b6b">/</tspan>
+      <tspan x="160.585938" y="-0.34375" style="font-style: oblique; font-size: 10px; font-family: 'DejaVu Sans'; fill: #6b6b6b">η</tspan>
      </text>
     </g>
    </g>
    <g id="text_16">
-    <text style="font-weight: 700; font-size: 12px; font-family: Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; text-anchor: start; fill: #191919" x="45.060859" y="16.318125" transform="rotate(-0 45.060859 16.318125)">In its own geometry, Adam's curvature is 50-90x larger</text>
+    <text style="font-size: 11px; font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; text-anchor: start; fill: #0a0a0a" x="41.453906" y="15.616719" transform="rotate(-0 41.453906 15.616719)">In its own geometry, Adam's curvature is 50-90x larger</text>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="p49aa8e8ce9">
-   <rect x="45.060859" y="22.318125" width="394.49121" height="212.420547"/>
+  <clipPath id="p566ae82b3f">
+   <rect x="41.453906" y="21.616719" width="389.472069" height="217.277656"/>
   </clipPath>
  </defs>
 </svg>

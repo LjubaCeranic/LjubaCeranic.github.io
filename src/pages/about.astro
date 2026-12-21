@@ -60,52 +60,47 @@ const experience = [
 ];
 ---
 <Base title="About" description="Background, education and experience of Ljubomir Ceranic.">
-  <div class="container">
-    <p class="eyebrow">About</p>
-    <h1>{SITE.name}</h1>
-    <p class="lede">
-      Master's student in Quantum Science and Engineering at EPFL, after a BSc in Physics,
-      aiming for quantitative research and trading roles.
-    </p>
-    <p>
-      My background combines physics-style modelling (probability, statistical physics, Monte Carlo,
-      numerical optimisation) with machine learning and hands-on finance work: pricing an insurance
-      product, analysing factoring deals and building the financial case for an EBRD-funded
-      infrastructure project. My own projects focus on pricing under thin data and on careful,
-      reproducible evaluation.
-    </p>
-    <div class="actions">
-      {hasCv && <a class="btn primary" href={url('/cv.pdf')}>Download CV (PDF)</a>}
-      <a class="btn" href={`mailto:${SITE.email}`}>{SITE.email}</a>
-      <a class="btn" href={SITE.linkedin}>LinkedIn</a>
-      <a class="btn" href={SITE.github}>GitHub</a>
-    </div>
-
-    <h2>Education</h2>
-    <ul class="timeline">
-      {education.map((e) => (
-        <li><span class="when">{e.when}</span><div class="what"><strong>{e.title}</strong><p>{e.detail}</p></div></li>
-      ))}
-    </ul>
-
-    <h2>Experience</h2>
-    <ul class="timeline">
-      {experience.map((e) => (
-        <li>
-          <span class="when">{e.when}</span>
-          <div class="what"><strong>{e.title}</strong><ul>{e.points.map((p) => <li>{p}</li>)}</ul></div>
-        </li>
-      ))}
-    </ul>
-
-    <h2>Skills</h2>
-    <table>
-      <tbody>
-        <tr><th scope="row">Programming</th><td>Python (NumPy, pandas, PyTorch), R, SQL, C++, MATLAB; Excel, VBA (basic), Power BI</td></tr>
-        <tr><th scope="row">Quant methods</th><td>Statistical modelling and validation, Monte Carlo simulation, regression, optimisation</td></tr>
-        <tr><th scope="row">Languages</th><td>French, English, Serbian (bilingual); Russian (working proficiency)</td></tr>
-        <tr><th scope="row">Interests</th><td>Trading, competitive skiing (competed for Serbia, national top 5), chess</td></tr>
-      </tbody>
-    </table>
+  <h1>About</h1>
+  <p>
+    Master's student in Quantum Science and Engineering at EPFL, after a BSc in Physics, aiming
+    for quantitative research and trading roles.
+  </p>
+  <p class="muted">
+    My background combines physics-style modelling (probability, statistical physics, Monte Carlo,
+    numerical optimisation) with machine learning and hands-on finance work: pricing an insurance
+    product, analysing factoring deals and building the financial case for an EBRD-funded
+    infrastructure project. My own projects focus on pricing under thin data and on careful,
+    reproducible evaluation.
+  </p>
+  <div class="links">
+    {hasCv && <a href={url('/cv.pdf')}>cv.pdf</a>}
+    <a href={`mailto:${SITE.email}`}>email</a>
+    <a href={SITE.linkedin}>linkedin</a>
+    <a href={SITE.github}>github</a>
   </div>
+
+  <div class="label">education</div>
+  <ul class="timeline">
+    {education.map((e) => (
+      <li><span class="when">{e.when}</span><div class="what">{e.title}<p>{e.detail}</p></div></li>
+    ))}
+  </ul>
+
+  <div class="label">experience</div>
+  <ul class="timeline">
+    {experience.map((e) => (
+      <li>
+        <span class="when">{e.when}</span>
+        <div class="what">{e.title}<ul>{e.points.map((p) => <li>{p}</li>)}</ul></div>
+      </li>
+    ))}
+  </ul>
+
+  <div class="label">skills</div>
+  <dl class="kv">
+    <dt>programming</dt><dd>Python (NumPy, pandas, PyTorch), R, SQL, C++, MATLAB; Excel, VBA (basic), Power BI</dd>
+    <dt>quant methods</dt><dd>Statistical modelling and validation, Monte Carlo simulation, regression, optimisation</dd>
+    <dt>languages</dt><dd>French, English, Serbian (bilingual); Russian (working proficiency)</dd>
+    <dt>interests</dt><dd>Trading, competitive skiing (competed for Serbia, national top 5), chess</dd>
+  </dl>
 </Base>

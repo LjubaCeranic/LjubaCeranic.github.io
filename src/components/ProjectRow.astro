@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/site';
+interface Props { project: CollectionEntry<'projects'>; index: number }
+const { project, index } = Astro.props;
+const d = project.data;
+const year = (d.period.match(/20\d\d/g) ?? []).pop() ?? '';
+const headline = d.metrics[0];
+---
+<li>
+  <a class="row" href={url(`/projects/${project.id}`)}>
+    <span class="idx">{String(index).padStart(2, '0')}</span>
+    <span class="title">{d.title}{d.status === 'in-progress' && <span class="tag wip">wip</span>}</span>
+    <span class="year">{d.status === 'in-progress' ? `${year}–` : year}</span>
+    <span class="desc">{d.summary}</span>
+    {headline && <span class="stat">{headline.value} {headline.label}</span>}
+  </a>
+</li>

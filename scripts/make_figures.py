@@ -23,19 +23,19 @@ OUT = ROOT / "public" / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
 # Palette: validated categorical slots (light surface), in fixed order.
-BLUE, ORANGE, AQUA, YELLOW = "#257de0", "#f47230", "#00b894", "#f2a600"
-SITE_FONT = "Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"
-TEXT, TEXT2, GRID, SURFACE = "#191919", "#666666", "#e6e6e6", "#ffffff"
+BLUE, ORANGE, AQUA, YELLOW = "#0a0a0a", "#ff3b00", "#9a9a9a", "#cfcfcf"  # site palette: ink, accent, two greys
+SITE_FONT = "'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace"
+TEXT, TEXT2, GRID, SURFACE = "#0a0a0a", "#6b6b6b", "#eeeeee", "#ffffff"
 
 plt.rcParams.update({
     "svg.fonttype": "none",  # keep text as text so the site font is used
-    "font.family": ["DejaVu Sans"],  # metrics only; swapped for the site font below
-    "font.size": 11,
+    "font.family": ["DejaVu Sans Mono"],  # metrics only; swapped for the site font below
+    "font.size": 10,
     "axes.edgecolor": GRID,
     "axes.labelcolor": TEXT2,
     "axes.titlecolor": TEXT,
-    "axes.titlesize": 12,
-    "axes.titleweight": "bold",
+    "axes.titlesize": 11,
+    "axes.titleweight": "normal",
     "axes.titlelocation": "left",
     "axes.spines.top": False,
     "axes.spines.right": False,
@@ -66,7 +66,7 @@ def save(fig, name):
     fig.savefig(path, format="svg", bbox_inches="tight", metadata={"Date": None})
     plt.close(fig)
     # Text is kept as text: render it in the site's font stack rather than DejaVu.
-    svg = path.read_text().replace("'DejaVu Sans'", SITE_FONT).replace("DejaVu Sans", SITE_FONT)
+    svg = path.read_text().replace("'DejaVu Sans Mono'", SITE_FONT).replace("DejaVu Sans Mono", SITE_FONT)
     path.write_text(svg)
     print("wrote", OUT / name)
 

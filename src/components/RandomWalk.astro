@@ -1,0 +1,101 @@
+---
+// A geometric Brownian motion path, drawn fresh on every visit. Click to resample.
+---
+<figure class="walk" aria-label="Simulated geometric Brownian motion price path. Click to draw a new one.">
+  <canvas id="walk" role="img" aria-label="Simulated price path" title="click to resample"></canvas>
+  <div class="ruler" aria-hidden="true"></div>
+  <figcaption class="readout">
+    <span>gbm · μ 0.05 · σ 0.20 · 40 paths · 1y</span>
+    <span>S<sub>T</sub> <b id="w-last">—</b> · max dd <b id="w-dd">—</b></span>
+  </figcaption>
+</figure>
+
+<script>
+  const canvas = document.getElementById('walk') as HTMLCanvasElement;
+  const lastEl = document.getElementById('w-last')!;
+  const ddEl = document.getElementById('w-dd')!;
+  const ctx = canvas.getContext('2d')!;
+  const N = 252, mu = 0.05, sigma = 0.2, dt = 1 / N;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let path: number[] = [];
+  let fan: number[][] = [];
+  const M = 40;
+  let raf = 0;
+
+  function gauss() {
+    let u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
+  }
+
+  function sample() {
+    const s = [100];
+    for (let i = 1; i <= N; i++) {
+      s.push(s[i - 1] * Math.exp((mu - 0.5 * sigma * sigma) * dt + sigma * Math.sqrt(dt) * gauss()));
+    }
+    return s;
+  }
+
+  function stats(s: number[]) {
+    let peak = s[0], dd = 0;
+    for (const x of s) { peak = Math.max(peak, x); dd = Math.min(dd, x / peak - 1); }
+    return { last: s[s.length - 1], dd };
+  }
+
+  function size() {
+    const dpr = window.devicePixelRatio || 1;
+    const r = canvas.getBoundingClientRect();
+    canvas.width = Math.round(r.width * dpr);
+    canvas.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return r;
+  }
+
+  function draw(upTo: number) {
+    const r = canvas.getBoundingClientRect();
+    const w = r.width, h = r.height, pad = 6;
+    ctx.clearRect(0, 0, w, h);
+    const all = fan.flat().concat(path);
+    const lo = Math.min(...all), hi = Math.max(...all);
+    const x = (i: number) => (i / N) * (w - pad * 2) + pad;
+    const y = (v: number) => h - pad - ((v - lo) / (hi - lo || 1)) * (h - pad * 2);
+    // start level
+    ctx.strokeStyle = '#e8e8e8'; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
+    ctx.beginPath(); ctx.moveTo(pad, y(100)); ctx.lineTo(w - pad, y(100)); ctx.stroke();
+    ctx.setLineDash([]);
+    // the other simulated paths, faint
+    ctx.strokeStyle = 'rgba(10,10,10,0.07)'; ctx.lineWidth = 1;
+    for (const f of fan) {
+      ctx.beginPath();
+      for (let i = 0; i <= upTo; i++) i === 0 ? ctx.moveTo(x(i), y(f[i])) : ctx.lineTo(x(i), y(f[i]));
+      ctx.stroke();
+    }
+    // path
+    ctx.strokeStyle = '#0a0a0a'; ctx.lineWidth = 1.25; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    for (let i = 0; i <= upTo; i++) i === 0 ? ctx.moveTo(x(i), y(path[i])) : ctx.lineTo(x(i), y(path[i]));
+    ctx.stroke();
+    // head
+    ctx.fillStyle = '#ff3b00';
+    ctx.beginPath(); ctx.arc(x(upTo), y(path[upTo]), 3, 0, Math.PI * 2); ctx.fill();
+  }
+
+  function run() {
+    cancelAnimationFrame(raf);
+    path = sample();
+    fan = Array.from({ length: M - 1 }, sample);
+    const { last, dd } = stats(path);
+    lastEl.textContent = last.toFixed(2);
+    ddEl.textContent = (dd * 100).toFixed(1) + '%';
+    size();
+    if (reduce) { draw(N); return; }
+    let i = 0;
+    const step = () => { i = Math.min(N, i + 3); draw(i); if (i < N) raf = requestAnimationFrame(step); };
+    step();
+  }
+
+  canvas.addEventListener('click', run);
+  window.addEventListener('resize', () => { size(); draw(N); });
+  run();
+</script>
