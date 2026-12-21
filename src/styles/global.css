@@ -144,3 +144,6 @@ a.row:hover .idx { color: var(--accent); }
   .timeline li { padding: 0.7rem 0; }
   .kv dt { margin-top: 0.5rem; }
 }
+.walk-hint { font-size: 11px; margin: 0.35rem 0 0; }
+.walk-hint kbd { font-family: var(--mono); font-size: 10px; border: 1px solid var(--line); border-bottom-width: 2px; padding: 0 0.3rem; color: var(--text-2); }
+@media (hover: none) { .walk-hint { display: none; } }

@@ -1,26 +1,31 @@
 ---
-// A geometric Brownian motion path, drawn fresh on every visit. Click to resample.
+// 40 geometric Brownian motion paths, drawn fresh on every visit.
+// Quirks: hover for a crosshair readout, click or press R to resample, press V to change volatility.
 ---
-<figure class="walk" aria-label="Simulated geometric Brownian motion price path. Click to draw a new one.">
-  <canvas id="walk" role="img" aria-label="Simulated price path" title="click to resample"></canvas>
+<figure class="walk" aria-label="Simulated geometric Brownian motion price paths. Click to draw new ones.">
+  <canvas id="walk" role="img" aria-label="Simulated price paths"></canvas>
   <div class="ruler" aria-hidden="true"></div>
   <figcaption class="readout">
-    <span>gbm · μ 0.05 · σ 0.20 · 40 paths · 1y</span>
-    <span>S<sub>T</sub> <b id="w-last">—</b> · max dd <b id="w-dd">—</b></span>
+    <span id="w-left">gbm · μ 0.05 · σ <b id="w-sig">0.20</b> · 40 paths · 1y</span>
+    <span id="w-right">S<sub>T</sub> <b id="w-last">—</b> · max dd <b id="w-dd">—</b></span>
   </figcaption>
+  <p class="walk-hint faint">click or <kbd>r</kbd> resample · <kbd>v</kbd> volatility · hover to inspect</p>
 </figure>
 
 <script>
   const canvas = document.getElementById('walk') as HTMLCanvasElement;
-  const lastEl = document.getElementById('w-last')!;
-  const ddEl = document.getElementById('w-dd')!;
+  const $ = (id: string) => document.getElementById(id)!;
+  const lastEl = $('w-last'), ddEl = $('w-dd'), sigEl = $('w-sig'), rightEl = $('w-right');
   const ctx = canvas.getContext('2d')!;
-  const N = 252, mu = 0.05, sigma = 0.2, dt = 1 / N;
+  const N = 252, M = 40, mu = 0.05, dt = 1 / N, HIST_W = 46;
+  const SIGMAS = [0.2, 0.4, 0.8, 0.1];
+  let sIdx = 0;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let path: number[] = [];
-  let fan: number[][] = [];
-  const M = 40;
-  let raf = 0;
+  let path: number[] = [], fan: number[][] = [];
+  let raf = 0, drawn = N, hoverI: number | null = null;
+  let lo = 0, hi = 1;
+
+  const sigma = () => SIGMAS[sIdx];
 
   function gauss() {
     let u = 0, v = 0;
@@ -28,74 +33,117 @@
     while (v === 0) v = Math.random();
     return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
   }
-
   function sample() {
-    const s = [100];
-    for (let i = 1; i <= N; i++) {
-      s.push(s[i - 1] * Math.exp((mu - 0.5 * sigma * sigma) * dt + sigma * Math.sqrt(dt) * gauss()));
-    }
-    return s;
+    const s = sigma(), out = [100];
+    for (let i = 1; i <= N; i++) out.push(out[i - 1] * Math.exp((mu - 0.5 * s * s) * dt + s * Math.sqrt(dt) * gauss()));
+    return out;
   }
-
-  function stats(s: number[]) {
+  function maxDD(s: number[]) {
     let peak = s[0], dd = 0;
     for (const x of s) { peak = Math.max(peak, x); dd = Math.min(dd, x / peak - 1); }
-    return { last: s[s.length - 1], dd };
+    return dd;
   }
-
   function size() {
     const dpr = window.devicePixelRatio || 1;
     const r = canvas.getBoundingClientRect();
     canvas.width = Math.round(r.width * dpr);
     canvas.height = Math.round(r.height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return r;
+  }
+  function geom() {
+    const r = canvas.getBoundingClientRect();
+    const w = r.width, h = r.height, pad = 6, plotW = w - HIST_W - pad * 2;
+    const x = (i: number) => (i / N) * plotW + pad;
+    const y = (v: number) => h - pad - ((Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo) || 1)) * (h - pad * 2);
+    return { w, h, pad, plotW, x, y };
+  }
+  function line(s: number[], upTo: number, x: (i: number) => number, y: (v: number) => number) {
+    ctx.beginPath();
+    for (let i = 0; i <= upTo; i++) i === 0 ? ctx.moveTo(x(i), y(s[i])) : ctx.lineTo(x(i), y(s[i]));
+    ctx.stroke();
   }
 
-  function draw(upTo: number) {
-    const r = canvas.getBoundingClientRect();
-    const w = r.width, h = r.height, pad = 6;
+  function draw() {
+    const { w, h, pad, plotW, x, y } = geom();
     ctx.clearRect(0, 0, w, h);
-    const all = fan.flat().concat(path);
-    const lo = Math.min(...all), hi = Math.max(...all);
-    const x = (i: number) => (i / N) * (w - pad * 2) + pad;
-    const y = (v: number) => h - pad - ((v - lo) / (hi - lo || 1)) * (h - pad * 2);
-    // start level
     ctx.strokeStyle = '#e8e8e8'; ctx.lineWidth = 1; ctx.setLineDash([2, 4]);
-    ctx.beginPath(); ctx.moveTo(pad, y(100)); ctx.lineTo(w - pad, y(100)); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(pad, y(100)); ctx.lineTo(pad + plotW, y(100)); ctx.stroke();
     ctx.setLineDash([]);
-    // the other simulated paths, faint
-    ctx.strokeStyle = 'rgba(10,10,10,0.07)'; ctx.lineWidth = 1;
-    for (const f of fan) {
-      ctx.beginPath();
-      for (let i = 0; i <= upTo; i++) i === 0 ? ctx.moveTo(x(i), y(f[i])) : ctx.lineTo(x(i), y(f[i]));
-      ctx.stroke();
-    }
-    // path
+
+    ctx.strokeStyle = 'rgba(10,10,10,0.08)';
+    for (const f of fan) line(f, drawn, x, y);
     ctx.strokeStyle = '#0a0a0a'; ctx.lineWidth = 1.25; ctx.lineJoin = 'round';
-    ctx.beginPath();
-    for (let i = 0; i <= upTo; i++) i === 0 ? ctx.moveTo(x(i), y(path[i])) : ctx.lineTo(x(i), y(path[i]));
-    ctx.stroke();
-    // head
+    line(path, drawn, x, y);
+
+    // terminal distribution, drawn sideways once the paths finish
+    if (drawn === N) {
+      const bins = 16, counts = new Array(bins).fill(0);
+      const all = fan.map((f) => f[N]).concat(path[N]);
+      const binOf = (v: number) => Math.min(bins - 1, Math.floor(((Math.log(v) - Math.log(lo)) / (Math.log(hi) - Math.log(lo))) * bins));
+      for (const v of all) counts[binOf(v)]++;
+      const maxC = Math.max(...counts), bh = (h - pad * 2) / bins, x0 = pad + plotW + 8;
+      counts.forEach((c, b) => {
+        const top = h - pad - (b + 1) * bh;
+        ctx.fillStyle = b === binOf(path[N]) ? '#0a0a0a' : '#dcdcdc';
+        ctx.fillRect(x0, top + 1, (c / maxC) * (HIST_W - 12), Math.max(1, bh - 2));
+      });
+    }
+
     ctx.fillStyle = '#ff3b00';
-    ctx.beginPath(); ctx.arc(x(upTo), y(path[upTo]), 3, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x(drawn), y(path[drawn]), 3, 0, Math.PI * 2); ctx.fill();
+
+    if (hoverI !== null && drawn === N) {
+      const i = hoverI, xi = x(i);
+      ctx.strokeStyle = '#0a0a0a'; ctx.lineWidth = 1; ctx.setLineDash([1, 3]);
+      ctx.beginPath(); ctx.moveTo(xi, pad); ctx.lineTo(xi, h - pad); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = '#0a0a0a';
+      ctx.beginPath(); ctx.arc(xi, y(path[i]), 2.5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function setReadout() {
+    if (hoverI !== null) {
+      const i = hoverI, v = path[i];
+      const rank = 1 + fan.filter((f) => f[i] > v).length;
+      rightEl.innerHTML = `day <b>${i}</b> · S <b>${v.toFixed(2)}</b> · rank <b>${rank}/${M}</b>`;
+    } else {
+      const rank = 1 + fan.filter((f) => f[N] > path[N]).length;
+      rightEl.innerHTML = `S<sub>T</sub> <b>${path[N].toFixed(2)}</b> · max dd <b>${(maxDD(path) * 100).toFixed(1)}%</b> · rank <b>${rank}/${M}</b>`;
+    }
   }
 
   function run() {
     cancelAnimationFrame(raf);
+    hoverI = null;
     path = sample();
     fan = Array.from({ length: M - 1 }, sample);
-    const { last, dd } = stats(path);
-    lastEl.textContent = last.toFixed(2);
-    ddEl.textContent = (dd * 100).toFixed(1) + '%';
+    const all = fan.flat().concat(path);
+    lo = Math.min(...all); hi = Math.max(...all);
+    sigEl.textContent = sigma().toFixed(2);
+    setReadout();
     size();
-    if (reduce) { draw(N); return; }
-    let i = 0;
-    const step = () => { i = Math.min(N, i + 3); draw(i); if (i < N) raf = requestAnimationFrame(step); };
+    if (reduce) { drawn = N; draw(); return; }
+    drawn = 0;
+    const step = () => { drawn = Math.min(N, drawn + 3); draw(); if (drawn < N) raf = requestAnimationFrame(step); };
     step();
   }
 
   canvas.addEventListener('click', run);
-  window.addEventListener('resize', () => { size(); draw(N); });
+  canvas.addEventListener('mousemove', (e) => {
+    if (drawn < N) return;
+    const { x, pad, plotW } = geom();
+    const r = canvas.getBoundingClientRect();
+    const px = e.clientX - r.left;
+    if (px > pad + plotW) { hoverI = null; } else { hoverI = Math.max(0, Math.min(N, Math.round(((px - pad) / plotW) * N))); }
+    void x;
+    setReadout(); draw();
+  });
+  canvas.addEventListener('mouseleave', () => { hoverI = null; setReadout(); draw(); });
+  window.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || (e.target as HTMLElement).closest('input, textarea')) return;
+    if (e.key === 'r' || e.key === 'R') run();
+    if (e.key === 'v' || e.key === 'V') { sIdx = (sIdx + 1) % SIGMAS.length; run(); }
+  });
+  window.addEventListener('resize', () => { size(); draw(); });
   run();
 </script>
