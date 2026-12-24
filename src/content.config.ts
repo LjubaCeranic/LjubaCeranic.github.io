@@ -24,4 +24,11 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+// One research log per project, named like the project file (src/content/logs/<project id>.mdx).
+// Entries are '### YYYY-MM-DD · title' headings, newest first.
+const logs = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/logs' }),
+  schema: z.object({ project: z.string() }),
+});
+
+export const collections = { projects, logs };

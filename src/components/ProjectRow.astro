@@ -8,7 +8,7 @@ const year = (d.period.match(/20\d\d/g) ?? []).pop() ?? '';
 const headline = d.metrics[0];
 ---
 <li>
-  <a class="row" href={url(`/projects/${project.id}`)}>
+  <a class={`row cat-${d.category}`} href={url(`/projects/${project.id}`)}>
     <span class="idx">{String(index).padStart(2, '0')}</span>
     <span class="title">{d.title}{d.status === 'in-progress' && <span class="tag wip">wip</span>}</span>
     <span class="year">{d.status === 'in-progress' ? `${year}–` : year}</span>

@@ -7,7 +7,7 @@ import { getProjects } from '../../lib/projects';
 const projects = await getProjects();
 let n = 0;
 const groups = (['quant', 'ml', 'research'] as const)
-  .map((c) => ({ label: CATEGORY_LABEL[c].toLowerCase(), items: projects.filter((p) => p.data.category === c) }))
+  .map((c) => ({ c, label: CATEGORY_LABEL[c].toLowerCase(), items: projects.filter((p) => p.data.category === c) }))
   .filter((g) => g.items.length > 0)
   .map((g) => ({ ...g, items: g.items.map((p) => ({ p, i: ++n })) }));
 ---
@@ -16,7 +16,7 @@ const groups = (['quant', 'ml', 'research'] as const)
   <p class="muted">Each page gives the question, the method, the results and their limits, with the code or report.</p>
   {groups.map((g) => (
     <>
-      <div class="label">{g.label} <span class="count">{String(g.items.length).padStart(2, '0')}</span></div>
+      <div class="label"><span class={`cat cat-${g.c}`}>{g.label}</span> <span class="count">{String(g.items.length).padStart(2, '0')}</span></div>
       <ul class="rows">{g.items.map(({ p, i }) => <ProjectRow project={p} index={i} />)}</ul>
     </>
   ))}

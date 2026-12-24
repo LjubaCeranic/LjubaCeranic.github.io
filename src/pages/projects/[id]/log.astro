@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import ProjectHead from '../../../components/ProjectHead.astro';
+import { url } from '../../../lib/site';
+import { getProjects, getLog } from '../../../lib/projects';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  const logs = await getCollection('logs');
+  return projects
+    .filter((p) => logs.some((l) => l.data.project === p.id))
+    .map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const d = project.data;
+const log = (await getLog(project.id))!;
+const { Content } = await render(log.log);
+---
+<Base title={`${d.title}: log`} description={`Research log: ${d.summary}`}>
+  <article>
+    <ProjectHead project={project} tab="log" logEntries={log.entries} />
+    <p class="muted small">Dated entries, newest first. What was done, what worked and what didn't.</p>
+    <div class="prose log"><Content /></div>
+    <hr />
+    <p class="small"><a href={url(`/projects/${project.id}`)}>← project</a> &nbsp; <a href={url('/projects')}>all projects</a></p>
+  </article>
+</Base>
