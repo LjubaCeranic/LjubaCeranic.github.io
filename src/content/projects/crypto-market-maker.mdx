@@ -61,16 +61,30 @@ sit in the queue; the trades show when a resting order could actually have been 
 
 ## Log
 
-### 2026-12-24 · Data in place
+### 2026-12-24 · Working on the order book code
 
-- Downloaded the order book and trade files for 1–14 December 2026 (on 21 December) and checked
-  that all 28 are complete on disk.
+Going through the order book rebuild in `mmsim/bybit.py` part by part, before running it on a
+full day:
+
+- **Prices as integer ticks.** Every price is converted to a whole number of 0.1 USDT ticks, so
+  there are no decimal rounding problems when matching levels.
+- **The `OrderBook` class.** Bids and asks are kept as sorted price → size maps. A delta replaces
+  the size at a level, and a size of 0 removes the level.
+- **The replay loop.** It goes through a day message by message, checks for missing updates,
+  timestamps going backwards and a crossed book (best bid at or above best ask), and saves the
+  top 20 levels per side after each update.
+- **Trade cleaning.** A separate function signs the aggressor side as +1 (buy) or −1 (sell),
+  converts prices to ticks, removes duplicates and flags RPI (retail-only) trades.
+- Next: run the rebuild on 1 December and check its report.
+
+### 2026-12-21 · Downloading the data
+
+- Downloaded the order book and trade files for 1–14 December 2026: 28 files, two per day,
+  about 7.0 GB compressed.
 - Order book files: each starts with a full snapshot of 200 levels per side, followed by deltas
   that list only the levels that changed; a size of 0 removes a level. Updates arrive roughly
   every 100 ms.
 - Trade files: one row per trade, with the aggressor side, so every fill can be signed as a buy
   or a sell.
-- Next: rebuild the order book from snapshot + deltas, with checks for gaps and crossed books,
-  then build the simulator.
 
 Code will be published here as the project progresses.
