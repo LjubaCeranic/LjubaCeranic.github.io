@@ -1,0 +1,76 @@
+---
+title: 'Market making on Bitcoin: a limit order book simulator'
+summary: 'An event-driven backtest of a market maker on the Bybit BTCUSDT perpetual, rebuilt from the full 200-level order book and every trade, to measure how much inventory risk and adverse selection eat into the spread.'
+category: quant
+status: in-progress
+period: 'Dec 2026 – present'
+context: 'Personal project'
+tags: ['Market microstructure', 'Limit order book', 'Avellaneda–Stoikov', 'Backtesting', 'Python']
+featured: true
+order: 0
+---
+
+## Question
+
+A market maker posts a bid and an ask at the same time and hopes to earn the spread between them.
+Two things eat that income:
+
+- **Inventory risk:** after a run of fills on one side, the market maker is stuck long or short
+  while the price moves.
+- **Adverse selection:** the trades that hit your quotes are often from traders who know where
+  the price is going next.
+
+How large is each on Bitcoin, and which quoting strategy survives them?
+
+## Plan
+
+Three strategies, from simple to less simple:
+
+1. **Fixed spread.** Quote a constant distance around the mid price. The baseline.
+2. **Avellaneda–Stoikov (2008).** Quotes shift against inventory and widen with volatility and
+   risk aversion. The rule comes from solving a stochastic control problem.
+3. **Avellaneda–Stoikov plus an order-flow signal.** Shift quotes using order book imbalance to
+   avoid toxic fills.
+
+The core of Avellaneda–Stoikov is the reservation price, the mid price shifted against inventory:
+
+$$
+r = s - q\,\gamma\,\sigma^2 (T - t),
+$$
+
+where $s$ is the mid price, $q$ the inventory, $\gamma$ the risk aversion and $\sigma$ the volatility.
+
+P&L will be split into spread captured, inventory P&L, adverse selection and fees. All tuning is
+done on one set of days and tested on later days that were never touched. Fills are simulated
+conservatively: a resting quote only fills when trades actually print through its price.
+
+## Data
+
+The Bybit BTCUSDT perpetual from 1 to 14 December 2026: 28 files, two per day, about 7.0 GB
+compressed. Both come from Bybit's free public archives.
+
+| | Order book | Trades |
+| --- | --- | --- |
+| File | `2026-12-XX_BTCUSDT_ob200.data.zip` | `BTCUSDT2026-12-XX.csv.gz` |
+| Source | Bybit archive, `quote-saver.bycsi.com` | `public.bybit.com/trading` |
+| Content | 200 price levels per side, one JSON message per line: a full snapshot, then deltas roughly every 100 ms | one row per fill: timestamp, aggressor side, size, price |
+| Size | 166–463 MB per day, ~4.2 GB total | 63–512 MB per day, ~2.8 GB total |
+
+**Why both:** the order book shows the liquidity a quote would compete with and where it would
+sit in the queue; the trades show when a resting order could actually have been filled.
+
+## Log
+
+### 2026-12-24 · Data in place
+
+- Downloaded the order book and trade files for 1–14 December 2026 (on 21 December) and checked
+  that all 28 are complete on disk.
+- Order book files: each starts with a full snapshot of 200 levels per side, followed by deltas
+  that list only the levels that changed; a size of 0 removes a level. Updates arrive roughly
+  every 100 ms.
+- Trade files: one row per trade, with the aggressor side, so every fill can be signed as a buy
+  or a sell.
+- Next: rebuild the order book from snapshot + deltas, with checks for gaps and crossed books,
+  then build the simulator.
+
+Code will be published here as the project progresses.
